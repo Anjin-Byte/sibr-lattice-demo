@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.local
+.DS_Store
+
+# NOTE: kernel/pkg/ is intentionally NOT ignored. It holds the compiled WASM
+# kernel (wasm + JS glue + .d.ts) built from the private source repo and kept
+# in sync by that repo's CI. It must be committed so this demo builds and
+# deploys standalone. Only compiled artifacts live here — never Rust source.

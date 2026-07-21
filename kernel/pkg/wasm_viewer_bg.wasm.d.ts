@@ -1,0 +1,34 @@
+/* tslint:disable */
+/* eslint-disable */
+export const memory: WebAssembly.Memory;
+export const __wbg_gpuviewer_free: (a: number, b: number) => void;
+export const __wbg_wasmviewer_free: (a: number, b: number) => void;
+export const gpuviewer_backend: (a: number, b: number) => void;
+export const gpuviewer_create: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number) => number;
+export const gpuviewer_dolly: (a: number, b: number) => void;
+export const gpuviewer_needsRedraw: (a: number) => number;
+export const gpuviewer_orbit: (a: number, b: number, c: number) => void;
+export const gpuviewer_pan: (a: number, b: number, c: number) => void;
+export const gpuviewer_render: (a: number, b: number) => void;
+export const gpuviewer_reset: (a: number) => void;
+export const gpuviewer_resize: (a: number, b: number, c: number) => void;
+export const gpuviewer_setParams: (a: number, b: number, c: number, d: number, e: number, f: number) => void;
+export const init_panic_hook: () => void;
+export const wasmviewer_dolly: (a: number, b: number) => void;
+export const wasmviewer_needsRedraw: (a: number) => number;
+export const wasmviewer_new: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => void;
+export const wasmviewer_orbit: (a: number, b: number, c: number) => void;
+export const wasmviewer_pan: (a: number, b: number, c: number) => void;
+export const wasmviewer_renderInto: (a: number, b: number, c: number, d: number, e: number) => void;
+export const wasmviewer_reset: (a: number) => void;
+export const wasmviewer_resize: (a: number, b: number, c: number) => void;
+export const wasmviewer_setParams: (a: number, b: number, c: number, d: number, e: number, f: number) => void;
+export const __wasm_bindgen_func_elem_2095: (a: number, b: number) => void;
+export const __wasm_bindgen_func_elem_10185: (a: number, b: number, c: number, d: number) => void;
+export const __wasm_bindgen_func_elem_2111: (a: number, b: number, c: number) => void;
+export const __wbindgen_export: (a: number, b: number) => number;
+export const __wbindgen_export2: (a: number, b: number, c: number, d: number) => number;
+export const __wbindgen_export3: (a: number) => void;
+export const __wbindgen_export4: (a: number, b: number, c: number) => void;
+export const __wbindgen_add_to_stack_pointer: (a: number) => number;
+export const __wbindgen_start: () => void;

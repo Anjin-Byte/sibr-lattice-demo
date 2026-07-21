@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SDF Lattice Viewer</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --panel-bg: rgba(20, 22, 26, 0.82);
+        --border: rgba(255, 255, 255, 0.12);
+        --fg: #e6e8eb;
+        --muted: #9aa0a6;
+        --error: #ff6b6b;
+        --accent: #7cc4ff;
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #0c0d10;
+        color: var(--fg);
+        font: 14px/1.4 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      }
+      #app { position: fixed; inset: 0; }
+      #view-container {
+        position: absolute;
+        inset: 0;
+        cursor: grab;
+        touch-action: none;
+      }
+      #view-container.dragging { cursor: grabbing; }
+      #view-container canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      /* Dev-only backend panel (stripped from the production build). */
+      #backend-panel {
+        position: fixed;
+        top: 16px;
+        right: 16px;
+        padding: 10px 12px;
+        background: var(--panel-bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        backdrop-filter: blur(8px);
+        display: grid;
+        gap: 6px;
+        font-size: 12px;
+      }
+      #backend-panel .row { display: flex; gap: 6px; }
+      #backend-panel button {
+        padding: 4px 8px;
+        background: #1d222a;
+        color: var(--fg);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        cursor: pointer;
+        font: inherit;
+      }
+      #backend-panel button.active { border-color: var(--accent); color: var(--accent); }
+      #backend-panel .current { color: var(--muted); }
+
+      #panel {
+        position: fixed;
+        top: 16px;
+        left: 16px;
+        padding: 14px 16px;
+        background: var(--panel-bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        backdrop-filter: blur(8px);
+        display: grid;
+        gap: 10px;
+        min-width: 220px;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+      }
+      #panel h1 {
+        margin: 0 0 2px;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+      }
+      #panel .sub { margin: 0; color: var(--muted); font-size: 12px; }
+      .field { display: grid; gap: 4px; }
+      .field label { color: var(--muted); font-size: 12px; }
+      .field input,
+      .field select {
+        width: 100%;
+        padding: 5px 7px;
+        background: #171a1f;
+        color: var(--fg);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        font: inherit;
+      }
+      #reset {
+        margin-top: 2px;
+        padding: 6px 8px;
+        background: #1d222a;
+        color: var(--fg);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        cursor: pointer;
+        font: inherit;
+      }
+      #reset:hover { border-color: var(--accent); }
+
+      #status {
+        position: fixed;
+        bottom: 14px;
+        left: 16px;
+        max-width: 60ch;
+        padding: 6px 10px;
+        color: var(--muted);
+        background: var(--panel-bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-size: 12px;
+      }
+      #status.error { color: var(--error); border-color: var(--error); }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div id="view-container"></div>
+
+      <section id="panel">
+        <div>
+          <h1>SDF Lattice Viewer</h1>
+          <p class="sub">A Rust raymarcher compiled to WebAssembly.</p>
+        </div>
+
+        <div class="field">
+          <label for="topology">Topology</label>
+          <select id="topology">
+            <option value="cubic">Cubic</option>
+            <option value="kelvin">Kelvin</option>
+            <option value="bccxy">BCCxy</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="cell-length">Cell length</label>
+          <input id="cell-length" type="number" min="0.1" step="0.1" value="2.0" />
+        </div>
+
+        <div class="field">
+          <label for="strut-radius">Strut radius</label>
+          <input id="strut-radius" type="number" min="0.01" step="0.05" value="0.3" />
+        </div>
+
+        <div class="field">
+          <label for="boundary-half-extent">Boundary half-extent</label>
+          <input id="boundary-half-extent" type="number" min="0.5" step="0.5" value="8.0" />
+        </div>
+
+        <button id="reset" type="button">Reset camera (R)</button>
+      </section>
+
+      <div id="status">Loading renderer…</div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
