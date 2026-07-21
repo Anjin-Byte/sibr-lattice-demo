@@ -1,0 +1,27 @@
+name: CI
+
+# Validate every push and pull request, on any branch — independent of the
+# deploy workflow (which only runs on main). Catches type errors and build
+# breakage before they reach main.
+on:
+  push:
+  pull_request:
+
+# Cancel older runs on the same ref when a new commit lands.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Typecheck + build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
